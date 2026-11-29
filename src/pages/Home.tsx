@@ -77,7 +77,13 @@ export default function Home() {
     return () => window.removeEventListener('resize', updateOffersArrows)
   }, [])
   const scrollOffers = (dir: 1 | -1) => {
-    offersTrackRef.current?.scrollBy({ left: dir * offersTrackRef.current.clientWidth, behavior: 'smooth' })
+    const track = offersTrackRef.current
+    if (!track) return
+    // One card at a time: first card's width + the flex gap.
+    const first = track.children[0] as HTMLElement | undefined
+    const gap = parseFloat(getComputedStyle(track).columnGap || '20')
+    const step = (first?.getBoundingClientRect().width ?? track.clientWidth / 4) + gap
+    track.scrollBy({ left: dir * step, behavior: 'smooth' })
   }
 
   const subscribe = (e: React.FormEvent) => {
