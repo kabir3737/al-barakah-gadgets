@@ -211,7 +211,7 @@ export default function Home() {
             title="Everything You Need, In One Place"
             subtitle={`${categories.length} carefully curated categories — from mobiles to car gadgets.`}
           />
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {categories.map((c) => (
               <CategoryCard key={c.id} category={c} />
             ))}

@@ -14,7 +14,7 @@ export default function CategoryCard({ category }: { category: Category }) {
       to={`/shop/category/${category.id}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-gold/25 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-card-hover"
     >
-      <div className="relative h-36 overflow-hidden bg-ivory">
+      <div className="relative h-28 overflow-hidden bg-ivory">
         {category.image ? (
           <img
             src={category.image}
@@ -32,14 +32,14 @@ export default function CategoryCard({ category }: { category: Category }) {
             </span>
           </div>
         )}
-        <span className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-emerald-forest shadow-md ring-1 ring-gold/40">
-          <Icon className="h-5 w-5" />
+        <span className="absolute bottom-3 left-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-emerald-forest shadow-md ring-1 ring-gold/40">
+          <Icon className="h-4 w-4" />
         </span>
       </div>
-      <div className="flex flex-1 flex-col gap-1 p-5">
-        <h3 className="font-display text-lg text-emerald-deep">{category.name}</h3>
+      <div className="flex flex-1 flex-col gap-1 p-4">
+        <h3 className="font-display text-base text-emerald-deep">{category.name}</h3>
         <p className="text-sm text-ink/60">{category.tagline}</p>
-        <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-gold-dark">
+        <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-gold-dark">
           {count} {count === 1 ? 'product' : 'products'}
           <span className="mx-1 text-ink/20">•</span>
           Shop now
