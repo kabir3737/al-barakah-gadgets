@@ -86,10 +86,10 @@ export default function Home() {
     track.scrollBy({ left: dir * step, behavior: 'smooth' })
   }
 
-  // ── Special Offers auto-play: one card every 4s, looping back to
+  // ── Special Offers auto-play: one card every 2s, looping back to
   // the start at the end. Pauses while the user hovers/focuses the
   // carousel, while it is off-screen, or while the tab is hidden.
-  // Manual arrow clicks restart the 4s timer.
+  // Manual arrow clicks restart the 2s timer.
   const offersWrapRef = useRef<HTMLDivElement>(null)
   const [offersPaused, setOffersPaused] = useState(false)
   const [offersInView, setOffersInView] = useState(true)
@@ -120,7 +120,7 @@ export default function Home() {
   useEffect(() => {
     if (offersPaused || !offersInView || !offersTabVisible) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = window.setInterval(autoAdvanceOffers, 4000)
+    const id = window.setInterval(autoAdvanceOffers, 2000)
     return () => window.clearInterval(id)
   }, [offersPaused, offersInView, offersTabVisible, offersTick])
   const scrollOffersManual = (dir: 1 | -1) => {
