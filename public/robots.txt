@@ -1,0 +1,10 @@
+# Al-Barakah Gadgets — robots.txt
+# Replace albarakahgadgets.com with your real domain / GitHub Pages URL before launch.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /account
+Disallow: /checkout
+Disallow: /cart
+
+Sitemap: https://kabir3737.github.io/al-barakah-gadgets/sitemap.xml

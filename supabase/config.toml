@@ -1,0 +1,11 @@
+# Supabase project config — Al-Barakah Gadgets.
+# Only the callback / webhook functions are public: the gateways
+# and couriers call them directly and cannot send a Supabase JWT.
+# Every other function requires a signed-in user's JWT
+# (supabase.functions.invoke sends it automatically).
+
+[functions.payments-callback]
+verify_jwt = false
+
+[functions.couriers-webhook]
+verify_jwt = false
