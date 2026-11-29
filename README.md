@@ -310,5 +310,8 @@ Special Offers carousel (29 Nov 2026): the home "Biggest Discounts
 Right Now" section is a horizontal carousel — 7 offers (20%+ off),
 scroll-snap track with prev/next round arrow buttons (disabled at
 each end), swipeable on mobile; each arrow click moves exactly ONE
-card (not a whole page). The "See All Offers" button below
+card (not a whole page). Auto-play: one card every 4 seconds, looping
+back to the start at the end; pauses while the mouse is over the
+section, while it is off-screen, or while the tab is hidden; pressing
+an arrow restarts the 4s timer. The "See All Offers" button below
 is unchanged.
