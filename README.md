@@ -315,3 +315,8 @@ back to the start at the end; pauses while the mouse is over the
 section, while it is off-screen, or while the tab is hidden; pressing
 an arrow restarts the 2s timer. The "See All Offers" button below
 is unchanged.
+
+Categories layout (29 Nov 2026): the home "Everything You Need, In
+One Place" section shows the 10 categories in 2 rows of 5 compact
+cards (5 per row on desktop, 3 on tablet, 2 on mobile); cards are
+smaller — shorter photo, tighter padding, smaller title.
