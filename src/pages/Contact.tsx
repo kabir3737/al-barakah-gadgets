@@ -16,9 +16,9 @@ export default function Contact() {
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-3">
           {[
-            { icon: Phone, label: 'Phone', value: '+880 1000-000000' },
-            { icon: Mail, label: 'Email', value: 'hello@albarakahgadgets.com' },
-            { icon: MapPin, label: 'Visit Us', value: 'Dhaka, Bangladesh' },
+            { icon: Phone, label: 'Phone', value: '+880 1703-129437' },
+            { icon: Mail, label: 'Email', value: 'kabirhumaun3737@gmail.com' },
+            { icon: MapPin, label: 'Visit Us', value: 'Rajshahi, Bangladesh' },
           ].map(({ icon: Icon, label, value }) => (
             <div key={label} className="rounded-2xl border border-emerald-deep/10 bg-white p-6 text-center shadow-card">
               <Icon className="mx-auto h-6 w-6 text-gold" />

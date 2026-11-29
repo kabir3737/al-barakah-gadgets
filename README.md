@@ -281,8 +281,12 @@ BrowserRouter link (e.g. `/shop`) would 404 on refresh. HashRouter
 
 ## Before launch — update these placeholders
 
-- Phone / email / address: `src/components/layout/Header.tsx`,
-  `src/components/layout/Footer.tsx`, `src/pages/Contact.tsx`
+- Phone / email / address: **done 29 Nov 2026** — +880 1703-129437,
+  kabirhumaun3737@gmail.com, Rajshahi, Bangladesh (defaults in
+  `src/lib/settings.ts`, contact cards in `src/pages/Contact.tsx`;
+  Header/Footer read the settings). Note: the Supabase `store_settings`
+  row still holds the old placeholders — update it from Admin → Settings
+  if the database is ever switched on.
 - Real products + photos: `src/data/products.ts` (or Supabase)
 - Social links in the footer (currently `#`)
 

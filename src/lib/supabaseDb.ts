@@ -266,9 +266,9 @@ function bannerToRow(b: import('./admin/data').PromoBanner): Row {
 
 export function rowToSettings(row: Row): SiteSettings {
   return {
-    phone: asString(row.phone, '+880 1000-000000'),
-    email: asString(row.email, 'hello@albarakahgadgets.com'),
-    address: asString(row.address, 'Dhaka, Bangladesh'),
+    phone: asString(row.phone, '+880 1703-129437'),
+    email: asString(row.email, 'kabirhumaun3737@gmail.com'),
+    address: asString(row.address, 'Rajshahi, Bangladesh'),
     facebook: asString(row.facebook, '#'),
     instagram: asString(row.instagram, '#'),
     youtube: asString(row.youtube, '#'),

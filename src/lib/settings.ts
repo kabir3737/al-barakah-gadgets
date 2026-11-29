@@ -36,9 +36,9 @@ export function deliveryFeeFor(zone: DeliveryZone, settings: SiteSettings): numb
 }
 
 export const defaultSettings: SiteSettings = {
-  phone: '+880 1000-000000',
-  email: 'hello@albarakahgadgets.com',
-  address: 'Dhaka, Bangladesh',
+  phone: '+880 1703-129437',
+  email: 'kabirhumaun3737@gmail.com',
+  address: 'Rajshahi, Bangladesh',
   facebook: '#',
   instagram: '#',
   youtube: '#',
