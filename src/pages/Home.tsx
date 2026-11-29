@@ -86,6 +86,48 @@ export default function Home() {
     track.scrollBy({ left: dir * step, behavior: 'smooth' })
   }
 
+  // ── Special Offers auto-play: one card every 4s, looping back to
+  // the start at the end. Pauses while the user hovers/focuses the
+  // carousel, while it is off-screen, or while the tab is hidden.
+  // Manual arrow clicks restart the 4s timer.
+  const offersWrapRef = useRef<HTMLDivElement>(null)
+  const [offersPaused, setOffersPaused] = useState(false)
+  const [offersInView, setOffersInView] = useState(true)
+  const [offersTabVisible, setOffersTabVisible] = useState(true)
+  const [offersTick, setOffersTick] = useState(0)
+  const autoAdvanceOffers = () => {
+    const track = offersTrackRef.current
+    if (!track) return
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4
+    if (atEnd) track.scrollTo({ left: 0, behavior: 'smooth' })
+    else scrollOffers(1)
+  }
+  useEffect(() => {
+    const el = offersWrapRef.current
+    if (!el) return
+    const obs = new IntersectionObserver(
+      ([entry]) => setOffersInView(entry.isIntersecting),
+      { threshold: 0.2 },
+    )
+    obs.observe(el)
+    const onVis = () => setOffersTabVisible(!document.hidden)
+    document.addEventListener('visibilitychange', onVis)
+    return () => {
+      obs.disconnect()
+      document.removeEventListener('visibilitychange', onVis)
+    }
+  }, [])
+  useEffect(() => {
+    if (offersPaused || !offersInView || !offersTabVisible) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = window.setInterval(autoAdvanceOffers, 4000)
+    return () => window.clearInterval(id)
+  }, [offersPaused, offersInView, offersTabVisible, offersTick])
+  const scrollOffersManual = (dir: 1 | -1) => {
+    scrollOffers(dir)
+    setOffersTick((t) => t + 1)
+  }
+
   const subscribe = (e: React.FormEvent) => {
     e.preventDefault()
     if (!/^\S+@\S+\.\S+$/.test(email)) {
@@ -289,7 +331,14 @@ export default function Home() {
             title="Biggest Discounts Right Now"
             subtitle="20% off or more — while stocks last."
           />
-          <div className="relative mt-10">
+          <div
+            ref={offersWrapRef}
+            onMouseEnter={() => setOffersPaused(true)}
+            onMouseLeave={() => setOffersPaused(false)}
+            onFocus={() => setOffersPaused(true)}
+            onBlur={() => setOffersPaused(false)}
+            className="relative mt-10"
+          >
             <div
               ref={offersTrackRef}
               onScroll={updateOffersArrows}
@@ -306,7 +355,7 @@ export default function Home() {
             </div>
             <button
               type="button"
-              onClick={() => scrollOffers(-1)}
+              onClick={() => scrollOffersManual(-1)}
               disabled={!offersCanPrev}
               aria-label="Previous offers"
               className="absolute -left-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-emerald-deep shadow-lux ring-1 ring-gold/30 transition hover:bg-gold hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-emerald-deep sm:-left-4"
@@ -315,7 +364,7 @@ export default function Home() {
             </button>
             <button
               type="button"
-              onClick={() => scrollOffers(1)}
+              onClick={() => scrollOffersManual(1)}
               disabled={!offersCanNext}
               aria-label="Next offers"
               className="absolute -right-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-emerald-deep shadow-lux ring-1 ring-gold/30 transition hover:bg-gold hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-emerald-deep sm:-right-4"
