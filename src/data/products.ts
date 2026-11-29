@@ -44,15 +44,15 @@ export interface Product {
 }
 
 export const categories: Category[] = [
-  { id: 'mobile', name: 'Mobile & Accessories', tagline: 'Phones, cases & more', icon: 'smartphone' },
+  { id: 'mobile', name: 'Mobile & Accessories', tagline: 'Phones, cases & more', icon: 'smartphone', image: './assets/category-mobile.jpg' },
   { id: 'laptop', name: 'Laptop & Computer', tagline: 'Work & play, faster', icon: 'laptop', image: './assets/product-laptop.jpg' },
   { id: 'audio', name: 'Audio & Headphones', tagline: 'Sound that inspires', icon: 'headphones', image: './assets/product-headphones.jpg' },
-  { id: 'chargers', name: 'Chargers & Cables', tagline: 'Power, anywhere', icon: 'plug' },
+  { id: 'chargers', name: 'Chargers & Cables', tagline: 'Power, anywhere', icon: 'plug', image: './assets/category-chargers.jpg' },
   { id: 'smart', name: 'Smart Devices', tagline: 'Watches & wearables', icon: 'watch', image: './assets/product-smartwatch.jpg' },
-  { id: 'home', name: 'Home Appliances', tagline: 'Comfort for home', icon: 'home' },
-  { id: 'gaming', name: 'Gaming Accessories', tagline: 'Play to win', icon: 'gamepad' },
+  { id: 'home', name: 'Home Appliances', tagline: 'Comfort for home', icon: 'home', image: './assets/category-home.jpg' },
+  { id: 'gaming', name: 'Gaming Accessories', tagline: 'Play to win', icon: 'gamepad', image: './assets/category-gaming.jpg' },
   { id: 'photography', name: 'Photography Gadgets', tagline: 'Capture every moment', icon: 'camera', image: './assets/product-action-camera.jpg' },
-  { id: 'car', name: 'Car Gadgets', tagline: 'Smarter drives', icon: 'car' },
+  { id: 'car', name: 'Car Gadgets', tagline: 'Smarter drives', icon: 'car', image: './assets/category-car.jpg' },
   { id: 'other', name: 'Other Electronics', tagline: 'Smart extras for life', icon: 'package', image: './assets/product-projector.jpg' },
 ]
 

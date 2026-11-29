@@ -294,3 +294,10 @@ black-and-gold studio style as the first 8 (warm ivory background,
 emerald accent at the bottom edge) and wired into `src/data/products.ts`.
 No product uses the emerald placeholder tile any more. The logo and
 banner are still the user's original uploads, untouched.
+
+Category photos: the 5 categories that had no photo (Mobile &
+Accessories, Chargers & Cables, Home Appliances, Gaming Accessories,
+Car Gadgets) now have their own flat-lay photos
+(`public/assets/category-*.jpg`, same style); the other 5 categories
+reuse a matching product photo. No category tile is a placeholder
+any more.
