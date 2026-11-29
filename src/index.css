@@ -148,6 +148,15 @@ body {
   text-wrap: balance;
 }
 
+/* Hide the scrollbar on horizontal carousels (still scrollable). */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* One consistent gold focus ring across every interactive element,
    so keyboard users always see the same brand accent. */
 a:focus-visible,

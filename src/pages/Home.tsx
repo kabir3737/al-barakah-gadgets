@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { ArrowRight, Check, Headphones, Lock, ShieldCheck, Star, Truck } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Headphones, Lock, ShieldCheck, Star, Truck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import CategoryCard from '../components/ui/CategoryCard'
 import CountdownTimer from '../components/ui/CountdownTimer'
@@ -59,7 +59,26 @@ export default function Home() {
   const offers = products
     .filter((p) => (discountPercent(p) ?? 0) >= 20)
     .sort((a, b) => (discountPercent(b) ?? 0) - (discountPercent(a) ?? 0))
-    .slice(0, 4)
+    .slice(0, 8)
+
+  // ── Special Offers carousel ──
+  const offersTrackRef = useRef<HTMLDivElement>(null)
+  const [offersCanPrev, setOffersCanPrev] = useState(false)
+  const [offersCanNext, setOffersCanNext] = useState(false)
+  const updateOffersArrows = () => {
+    const track = offersTrackRef.current
+    if (!track) return
+    setOffersCanPrev(track.scrollLeft > 4)
+    setOffersCanNext(track.scrollLeft + track.clientWidth < track.scrollWidth - 4)
+  }
+  useEffect(() => {
+    updateOffersArrows()
+    window.addEventListener('resize', updateOffersArrows)
+    return () => window.removeEventListener('resize', updateOffersArrows)
+  }, [])
+  const scrollOffers = (dir: 1 | -1) => {
+    offersTrackRef.current?.scrollBy({ left: dir * offersTrackRef.current.clientWidth, behavior: 'smooth' })
+  }
 
   const subscribe = (e: React.FormEvent) => {
     e.preventDefault()
@@ -264,10 +283,39 @@ export default function Home() {
             title="Biggest Discounts Right Now"
             subtitle="20% off or more — while stocks last."
           />
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {offers.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
+          <div className="relative mt-10">
+            <div
+              ref={offersTrackRef}
+              onScroll={updateOffersArrows}
+              className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth py-2"
+              role="region"
+              aria-label="Special offers carousel"
+              tabIndex={0}
+            >
+              {offers.map((p) => (
+                <div key={p.id} className="w-[78%] shrink-0 snap-start sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)]">
+                  <ProductCard product={p} />
+                </div>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => scrollOffers(-1)}
+              disabled={!offersCanPrev}
+              aria-label="Previous offers"
+              className="absolute -left-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-emerald-deep shadow-lux ring-1 ring-gold/30 transition hover:bg-gold hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-emerald-deep sm:-left-4"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollOffers(1)}
+              disabled={!offersCanNext}
+              aria-label="Next offers"
+              className="absolute -right-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-emerald-deep shadow-lux ring-1 ring-gold/30 transition hover:bg-gold hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-emerald-deep sm:-right-4"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
           </div>
           <div className="mt-10 text-center">
             <Link to="/offers">
