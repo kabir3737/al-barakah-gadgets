@@ -305,3 +305,9 @@ Car Gadgets) now have their own flat-lay photos
 (`public/assets/category-*.jpg`, same style); the other 5 categories
 reuse a matching product photo. No category tile is a placeholder
 any more.
+
+Special Offers carousel (29 Nov 2026): the home "Biggest Discounts
+Right Now" section is a horizontal carousel — 7 offers (20%+ off),
+scroll-snap track with prev/next round arrow buttons (disabled at
+each end), swipeable on mobile; the "See All Offers" button below
+is unchanged.
