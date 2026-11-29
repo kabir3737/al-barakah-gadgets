@@ -285,3 +285,12 @@ BrowserRouter link (e.g. `/shop`) would 404 on refresh. HashRouter
   `src/components/layout/Footer.tsx`, `src/pages/Contact.tsx`
 - Real products + photos: `src/data/products.ts` (or Supabase)
 - Social links in the footer (currently `#`)
+
+## Product photos — all 22 products (29 Nov 2026)
+
+Every product now has its own photo (`public/assets/product-*.jpg`,
+1200×1200, optimised). 15 new photos were generated in the same
+black-and-gold studio style as the first 8 (warm ivory background,
+emerald accent at the bottom edge) and wired into `src/data/products.ts`.
+No product uses the emerald placeholder tile any more. The logo and
+banner are still the user's original uploads, untouched.
