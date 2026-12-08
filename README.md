@@ -326,3 +326,8 @@ on load — the banner gently settles from a slight zoom (1.2s), then
 the headline, buttons and trust line fade up one by one (150ms
 steps). Subtle and premium; disabled entirely when the visitor
 prefers reduced motion. Only the hero is animated.
+Upgraded the same day: slow cinematic Ken Burns drift on the banner
+(16s, infinite), a one-time soft light sweep across the banner, the
+headline revealing word by word, and a gold underline that draws
+itself under "With Barakah." — still subtle, still reduced-motion
+safe.
