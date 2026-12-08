@@ -320,3 +320,9 @@ Categories layout (29 Nov 2026): the home "Everything You Need, In
 One Place" section shows the 10 categories in 2 rows of 5 compact
 cards (5 per row on desktop, 3 on tablet, 2 on mobile); cards are
 smaller — shorter photo, tighter padding, smaller title.
+
+Hero entrance animation (8 Dec 2026): the home hero animates once
+on load — the banner gently settles from a slight zoom (1.2s), then
+the headline, buttons and trust line fade up one by one (150ms
+steps). Subtle and premium; disabled entirely when the visitor
+prefers reduced motion. Only the hero is animated.

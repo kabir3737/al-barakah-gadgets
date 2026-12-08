@@ -61,6 +61,33 @@ export default function Home() {
     .sort((a, b) => (discountPercent(b) ?? 0) - (discountPercent(a) ?? 0))
     .slice(0, 8)
 
+  // ── Categories scroll-reveal (2026-12-08): one section only. Each
+  // .reveal-item card fades/rises in once as it scrolls into view,
+  // then stays put. No IntersectionObserver = show everything at once.
+  const categoriesGridRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const grid = categoriesGridRef.current
+    if (!grid) return
+    const items = Array.from(grid.querySelectorAll('.reveal-item'))
+    if (!('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('is-visible'))
+      return
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            obs.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.15 },
+    )
+    items.forEach((el) => obs.observe(el))
+    return () => obs.disconnect()
+  }, [])
+
   // ── Special Offers carousel ──
   const offersTrackRef = useRef<HTMLDivElement>(null)
   const [offersCanPrev, setOffersCanPrev] = useState(false)
@@ -211,9 +238,11 @@ export default function Home() {
             title="Everything You Need, In One Place"
             subtitle={`${categories.length} carefully curated categories — from mobiles to car gadgets.`}
           />
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {categories.map((c) => (
-              <CategoryCard key={c.id} category={c} />
+          <div ref={categoriesGridRef} className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {categories.map((c, i) => (
+              <div key={c.id} className="reveal-item" style={{ transitionDelay: `${i * 70}ms` }}>
+                <CategoryCard category={c} />
+              </div>
             ))}
           </div>
         </div>

@@ -193,6 +193,32 @@ body {
   }
 }
 
+/* ── Categories scroll-reveal (home page, one section only) ──
+   Added 2026-12-08 at the user's request: "just one part" gets an
+   animation. The 10 category cards rise in one by one (70ms stagger)
+   as the section scrolls into view. CSS-only, no new dependency;
+   the wrapper carries the animation so each card keeps its own
+   hover lift. Respects prefers-reduced-motion (cards show at once). */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* One consistent gold focus ring across every interactive element,
    so keyboard users always see the same brand accent. */
 a:focus-visible,

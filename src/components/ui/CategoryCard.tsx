@@ -12,7 +12,7 @@ export default function CategoryCard({ category }: { category: Category }) {
   return (
     <Link
       to={`/shop/category/${category.id}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-gold/25 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-card-hover"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gold/25 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-card-hover"
     >
       <div className="relative h-28 overflow-hidden bg-ivory">
         {category.image ? (
