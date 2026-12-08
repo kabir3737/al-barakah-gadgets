@@ -61,14 +61,15 @@ export default function Home() {
     .sort((a, b) => (discountPercent(b) ?? 0) - (discountPercent(a) ?? 0))
     .slice(0, 8)
 
-  // ── Categories scroll-reveal (2026-12-08): one section only. Each
-  // .reveal-item card fades/rises in once as it scrolls into view,
-  // then stays put. No IntersectionObserver = show everything at once.
-  const categoriesGridRef = useRef<HTMLDivElement>(null)
+  // ── Categories scroll-reveal (2026-12-08): one section only. The
+  // heading fades up first, then each .reveal-item card rises in
+  // once as it scrolls into view, then stays put. No
+  // IntersectionObserver = show everything at once.
+  const categoriesSectionRef = useRef<HTMLElement>(null)
   useEffect(() => {
-    const grid = categoriesGridRef.current
-    if (!grid) return
-    const items = Array.from(grid.querySelectorAll('.reveal-item'))
+    const section = categoriesSectionRef.current
+    if (!section) return
+    const items = Array.from(section.querySelectorAll('.reveal-item'))
     if (!('IntersectionObserver' in window)) {
       items.forEach((el) => el.classList.add('is-visible'))
       return
@@ -200,7 +201,7 @@ export default function Home() {
               fetchPriority="high"
               className="anim-ken-burns h-auto w-full object-contain"
             />
-            <div aria-hidden="true" className="anim-shine pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+            <div aria-hidden="true" className="anim-shine pointer-events-none absolute inset-0" />
           </div>
           <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -239,16 +240,18 @@ export default function Home() {
       </section>
 
       {/* ── Shop by Categories ── */}
-      <section className="bg-white py-16 sm:py-20">
+      <section ref={categoriesSectionRef} className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHeading
-            eyebrow="Shop by Category"
-            title="Everything You Need, In One Place"
-            subtitle={`${categories.length} carefully curated categories — from mobiles to car gadgets.`}
-          />
-          <div ref={categoriesGridRef} className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="reveal-item">
+            <SectionHeading
+              eyebrow="Shop by Category"
+              title="Everything You Need, In One Place"
+              subtitle={`${categories.length} carefully curated categories — from mobiles to car gadgets.`}
+            />
+          </div>
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {categories.map((c, i) => (
-              <div key={c.id} className="reveal-item" style={{ transitionDelay: `${i * 70}ms` }}>
+              <div key={c.id} className="reveal-item" style={{ transitionDelay: `${i * 90}ms` }}>
                 <CategoryCard category={c} />
               </div>
             ))}

@@ -204,12 +204,15 @@ body {
 }
 @keyframes shine-sweep {
   to {
-    transform: translateX(150%) skewX(-18deg);
+    transform: translateX(150%);
   }
 }
 .anim-shine {
-  transform: translateX(-150%) skewX(-18deg);
-  animation: shine-sweep 1.4s ease-in-out 0.7s both;
+  /* A distinct diagonal light stripe (not a soft wash) so the sweep
+     is clearly visible as it crosses the banner. */
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.5) 50%, transparent 58%);
+  transform: translateX(-150%);
+  animation: shine-sweep 1.8s ease-in-out 0.8s both;
 }
 @keyframes word-up {
   from {
@@ -258,22 +261,27 @@ body {
 }
 
 /* ── Categories scroll-reveal (home page, one section only) ──
-   Added 2026-12-08 at the user's request: "just one part" gets an
-   animation. The 10 category cards rise in one by one (70ms stagger)
-   as the section scrolls into view. CSS-only, no new dependency;
-   the wrapper carries the animation so each card keeps its own
-   hover lift. Respects prefers-reduced-motion (cards show at once). */
+   Added 2026-12-08; made stronger the same day because the first
+   version was too subtle to notice: the heading fades up first,
+   then the 10 category cards rise in one by one (90ms stagger),
+   each card's photo settling from a slight zoom as it appears.
+   CSS-only, no new dependency; the wrapper carries the animation
+   so each card keeps its own hover lift. Respects
+   prefers-reduced-motion (everything shows at once). */
 .reveal-item {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(28px) scale(0.96);
   transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
+}
+.reveal-item:not(.is-visible) img {
+  transform: scale(1.12);
 }
 .reveal-item.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal-item {
