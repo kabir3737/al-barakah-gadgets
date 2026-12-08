@@ -338,8 +338,11 @@ shimmer that crosses the banner slowly (3s) and repeats every 8s —
 easy to see whenever you look at the hero, and confirmed visible
 in a screenshot.
 Categories scroll-reveal (8 Dec 2026): the "Everything You Need,
-In One Place" section animates as it scrolls into view — the
-heading fades up first, then the 10 cards rise in one by one (90ms
-stagger), each photo settling from a slight zoom. Made stronger
-the same day because the first version (18px rise, 70ms stagger)
-was too subtle to notice. Reduced-motion safe.
+In One Place" section animates as it scrolls into view. The first
+version (cards rising up, 90ms stagger, photo zoom settle) was too
+subtle, so it was strengthened the same day; the user still did
+not like it, so it was replaced the same day with a clearly
+different motion — the heading clears from a soft blur, and the
+10 cards flip up one by one like cards being dealt onto a table
+(a gentle 3D tilt, rotateX, that settles flat, 80ms stagger).
+Reduced-motion safe.
