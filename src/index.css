@@ -203,16 +203,25 @@ body {
   will-change: transform;
 }
 @keyframes shine-sweep {
-  to {
+  /* 8s loop: the band crosses the banner in the first 3s, then
+     rests off-frame until the next pass — so the shine is easy to
+     catch whenever you look at the hero, without constant motion. */
+  0% {
+    transform: translateX(-150%);
+  }
+  37.5% {
+    transform: translateX(150%);
+  }
+  100% {
     transform: translateX(150%);
   }
 }
 .anim-shine {
-  /* A distinct diagonal light stripe (not a soft wash) so the sweep
-     is clearly visible as it crosses the banner. */
-  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.5) 50%, transparent 58%);
+  /* Warm champagne-gold shimmer band (on-brand, and visible against
+     the banner's cream centre where plain white disappeared). */
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 240, 200, 0.6) 48%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 240, 200, 0.6) 52%, transparent 60%);
   transform: translateX(-150%);
-  animation: shine-sweep 1.8s ease-in-out 0.8s both;
+  animation: shine-sweep 8s ease-in-out 0.8s infinite;
 }
 @keyframes word-up {
   from {
