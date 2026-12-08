@@ -345,4 +345,9 @@ not like it, so it was replaced the same day with a clearly
 different motion — the heading clears from a soft blur, and the
 10 cards flip up one by one like cards being dealt onto a table
 (a gentle 3D tilt, rotateX, that settles flat, 80ms stagger).
-Reduced-motion safe.
+The user did not like the flip either, so it was replaced the
+same day with the style he chose: cards slide in from
+alternating sides — odd cards from the left, even cards from
+the right, one by one (90ms stagger) — heading still clears
+from a soft blur. The section clips horizontal overflow so the
+sideways slide never causes a scrollbar. Reduced-motion safe.
