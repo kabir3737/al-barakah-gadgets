@@ -191,27 +191,35 @@ export default function Home() {
       {/* ── Hero — official showcase banner, original, un-cropped ── */}
       <section className="bg-ivory">
         <div className="mx-auto max-w-7xl px-4 pb-10 pt-6 sm:px-6">
-          <div className="overflow-hidden rounded-3xl border border-gold/30 bg-[#FDF9EE] shadow-lux ring-1 ring-gold/20">
+          <div className="anim-hero-zoom relative overflow-hidden rounded-3xl border border-gold/30 bg-[#FDF9EE] shadow-lux ring-1 ring-gold/20">
             <img
               src={heroBanner}
               alt="Al-Barakah Gadgets — Your Trusted Gadget Store. Smart Gadgets, Better Life, With Barakah."
               width={2048}
               height={768}
               fetchPriority="high"
-              className="anim-hero-zoom h-auto w-full object-contain"
+              className="anim-ken-burns h-auto w-full object-contain"
             />
+            <div aria-hidden="true" className="anim-shine pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
           </div>
           <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="anim-fade-up" style={{ animationDelay: '150ms' }}>
+            <div>
               <h1 className="balance font-display text-3xl leading-tight text-emerald-deep sm:text-4xl">
-                Smart Gadgets. Better Life. <span className="text-gold-dark">With Barakah.</span>
+                <span className="anim-word" style={{ animationDelay: '150ms' }}>Smart</span>{' '}
+                <span className="anim-word" style={{ animationDelay: '220ms' }}>Gadgets.</span>{' '}
+                <span className="anim-word" style={{ animationDelay: '290ms' }}>Better</span>{' '}
+                <span className="anim-word" style={{ animationDelay: '360ms' }}>Life.</span>{' '}
+                <span className="anim-underline text-gold-dark">
+                  <span className="anim-word" style={{ animationDelay: '430ms' }}>With</span>{' '}
+                  <span className="anim-word" style={{ animationDelay: '500ms' }}>Barakah.</span>
+                </span>
               </h1>
-              <p className="mt-2 max-w-xl text-ink/70">
+              <p className="anim-fade-up mt-2 max-w-xl text-ink/70" style={{ animationDelay: '600ms' }}>
                 Genuine mobiles, laptops, audio and smart devices — carefully
                 chosen, honestly priced, delivered with care.
               </p>
             </div>
-            <div className="anim-fade-up flex shrink-0 flex-wrap gap-3" style={{ animationDelay: '300ms' }}>
+            <div className="anim-fade-up flex shrink-0 flex-wrap gap-3" style={{ animationDelay: '600ms' }}>
               <Link to="/shop">
                 <Button size="lg">
                   Shop Now <ArrowRight className="h-4 w-4" />
@@ -222,7 +230,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="anim-fade-up mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-emerald-deep/80" style={{ animationDelay: '450ms' }}>
+          <div className="anim-fade-up mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-emerald-deep/80" style={{ animationDelay: '750ms' }}>
             <span className="flex items-center gap-2"><Check className="h-4 w-4 text-gold" /> Free delivery over {formatPrice(settings.freeDeliveryOver)}</span>
             <span className="flex items-center gap-2"><Check className="h-4 w-4 text-gold" /> 100% genuine products</span>
             <span className="flex items-center gap-2"><Check className="h-4 w-4 text-gold" /> Cash on Delivery available</span>
