@@ -270,32 +270,48 @@ body {
 }
 
 /* ── Categories scroll-reveal (home page, one section only) ──
-   Added 2026-12-08; made stronger the same day because the first
-   version was too subtle to notice: the heading fades up first,
-   then the 10 category cards rise in one by one (90ms stagger),
-   each card's photo settling from a slight zoom as it appears.
+   Added 2026-12-08; the first version (cards rising up) did not
+   please the user, so it was replaced the same day with a clearly
+   different motion: the heading clears from a soft blur, and the
+   10 cards flip up like cards being dealt onto a table — a gentle
+   3D tilt (rotateX) that settles flat, one by one (80ms stagger).
    CSS-only, no new dependency; the wrapper carries the animation
    so each card keeps its own hover lift. Respects
    prefers-reduced-motion (everything shows at once). */
 .reveal-item {
   opacity: 0;
-  transform: translateY(28px) scale(0.96);
+  transform: perspective(900px) rotateX(30deg) translateY(14px) scale(0.96);
+  transform-origin: center bottom;
   transition:
-    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
-}
-.reveal-item:not(.is-visible) img {
-  transform: scale(1.12);
 }
 .reveal-item.is-visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: perspective(900px) rotateX(0deg) translateY(0) scale(1);
+}
+.reveal-heading {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(8px);
+  transition:
+    opacity 0.8s ease,
+    filter 0.8s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, filter, transform;
+}
+.reveal-heading.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
 }
 @media (prefers-reduced-motion: reduce) {
-  .reveal-item {
+  .reveal-item,
+  .reveal-heading {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
   }
 }

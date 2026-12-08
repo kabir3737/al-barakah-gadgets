@@ -62,14 +62,14 @@ export default function Home() {
     .slice(0, 8)
 
   // ── Categories scroll-reveal (2026-12-08): one section only. The
-  // heading fades up first, then each .reveal-item card rises in
-  // once as it scrolls into view, then stays put. No
+  // heading clears from a blur first, then each .reveal-item card
+  // flips up once as it scrolls into view, then stays put. No
   // IntersectionObserver = show everything at once.
   const categoriesSectionRef = useRef<HTMLElement>(null)
   useEffect(() => {
     const section = categoriesSectionRef.current
     if (!section) return
-    const items = Array.from(section.querySelectorAll('.reveal-item'))
+    const items = Array.from(section.querySelectorAll('.reveal-item, .reveal-heading'))
     if (!('IntersectionObserver' in window)) {
       items.forEach((el) => el.classList.add('is-visible'))
       return
@@ -242,7 +242,7 @@ export default function Home() {
       {/* ── Shop by Categories ── */}
       <section ref={categoriesSectionRef} className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="reveal-item">
+          <div className="reveal-heading">
             <SectionHeading
               eyebrow="Shop by Category"
               title="Everything You Need, In One Place"
@@ -251,7 +251,7 @@ export default function Home() {
           </div>
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {categories.map((c, i) => (
-              <div key={c.id} className="reveal-item" style={{ transitionDelay: `${i * 90}ms` }}>
+              <div key={c.id} className="reveal-item" style={{ transitionDelay: `${i * 80}ms` }}>
                 <CategoryCard category={c} />
               </div>
             ))}
