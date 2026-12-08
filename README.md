@@ -330,4 +330,12 @@ Upgraded the same day: slow cinematic Ken Burns drift on the banner
 (16s, infinite), a one-time soft light sweep across the banner, the
 headline revealing word by word, and a gold underline that draws
 itself under "With Barakah." — still subtle, still reduced-motion
-safe.
+safe. The first sweep was too faint to notice, so it was remade as
+a sharper diagonal stripe (stronger white, 1.8s) that clearly
+crosses the banner once.
+Categories scroll-reveal (8 Dec 2026): the "Everything You Need,
+In One Place" section animates as it scrolls into view — the
+heading fades up first, then the 10 cards rise in one by one (90ms
+stagger), each photo settling from a slight zoom. Made stronger
+the same day because the first version (18px rise, 70ms stagger)
+was too subtle to notice. Reduced-motion safe.
