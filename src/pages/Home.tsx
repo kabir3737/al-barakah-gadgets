@@ -171,11 +171,11 @@ export default function Home() {
               width={2048}
               height={768}
               fetchPriority="high"
-              className="h-auto w-full object-contain"
+              className="anim-hero-zoom h-auto w-full object-contain"
             />
           </div>
           <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
+            <div className="anim-fade-up" style={{ animationDelay: '150ms' }}>
               <h1 className="balance font-display text-3xl leading-tight text-emerald-deep sm:text-4xl">
                 Smart Gadgets. Better Life. <span className="text-gold-dark">With Barakah.</span>
               </h1>
@@ -184,7 +184,7 @@ export default function Home() {
                 chosen, honestly priced, delivered with care.
               </p>
             </div>
-            <div className="flex shrink-0 flex-wrap gap-3">
+            <div className="anim-fade-up flex shrink-0 flex-wrap gap-3" style={{ animationDelay: '300ms' }}>
               <Link to="/shop">
                 <Button size="lg">
                   Shop Now <ArrowRight className="h-4 w-4" />
@@ -195,7 +195,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-emerald-deep/80">
+          <div className="anim-fade-up mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-emerald-deep/80" style={{ animationDelay: '450ms' }}>
             <span className="flex items-center gap-2"><Check className="h-4 w-4 text-gold" /> Free delivery over {formatPrice(settings.freeDeliveryOver)}</span>
             <span className="flex items-center gap-2"><Check className="h-4 w-4 text-gold" /> 100% genuine products</span>
             <span className="flex items-center gap-2"><Check className="h-4 w-4 text-gold" /> Cash on Delivery available</span>
