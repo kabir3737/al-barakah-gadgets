@@ -270,26 +270,32 @@ body {
 }
 
 /* ── Categories scroll-reveal (home page, one section only) ──
-   Added 2026-12-08; the first version (cards rising up) did not
-   please the user, so it was replaced the same day with a clearly
-   different motion: the heading clears from a soft blur, and the
-   10 cards flip up like cards being dealt onto a table — a gentle
-   3D tilt (rotateX) that settles flat, one by one (80ms stagger).
-   CSS-only, no new dependency; the wrapper carries the animation
-   so each card keeps its own hover lift. Respects
-   prefers-reduced-motion (everything shows at once). */
+   Added 2026-12-08; the first version (cards rising up) and the
+   second (3D flip-up) both did not please the user, so the third
+   version — chosen by the user — slides the cards in from
+   alternating sides: odd cards glide in from the left, even cards
+   from the right, one by one (90ms stagger), while the heading
+   clears from a soft blur. CSS-only, no new dependency; the
+   wrapper carries the animation so each card keeps its own hover
+   lift. Respects prefers-reduced-motion (everything shows at
+   once). The section clips horizontal overflow so the sideways
+   slide never causes a scrollbar. */
 .reveal-item {
   opacity: 0;
-  transform: perspective(900px) rotateX(30deg) translateY(14px) scale(0.96);
-  transform-origin: center bottom;
   transition:
     opacity 0.7s ease,
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
+.reveal-item.from-left {
+  transform: translateX(-48px);
+}
+.reveal-item.from-right {
+  transform: translateX(48px);
+}
 .reveal-item.is-visible {
   opacity: 1;
-  transform: perspective(900px) rotateX(0deg) translateY(0) scale(1);
+  transform: translateX(0);
 }
 .reveal-heading {
   opacity: 0;

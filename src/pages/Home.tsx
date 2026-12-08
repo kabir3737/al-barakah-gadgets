@@ -240,7 +240,7 @@ export default function Home() {
       </section>
 
       {/* ── Shop by Categories ── */}
-      <section ref={categoriesSectionRef} className="bg-white py-16 sm:py-20">
+      <section ref={categoriesSectionRef} className="overflow-x-clip bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="reveal-heading">
             <SectionHeading
@@ -251,7 +251,7 @@ export default function Home() {
           </div>
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {categories.map((c, i) => (
-              <div key={c.id} className="reveal-item" style={{ transitionDelay: `${i * 80}ms` }}>
+              <div key={c.id} className={`reveal-item ${i % 2 === 0 ? 'from-left' : 'from-right'}`} style={{ transitionDelay: `${i * 90}ms` }}>
                 <CategoryCard category={c} />
               </div>
             ))}
