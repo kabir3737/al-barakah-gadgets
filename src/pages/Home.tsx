@@ -61,15 +61,15 @@ export default function Home() {
     .sort((a, b) => (discountPercent(b) ?? 0) - (discountPercent(a) ?? 0))
     .slice(0, 8)
 
-  // ── Categories scroll-reveal (2026-12-08): one section only. The
-  // heading clears from a blur first, then each .reveal-item card
-  // flips up once as it scrolls into view, then stays put. No
+  // ── Scroll-reveal (2026-12-08/09): one observer for the whole
+  // home page. Each .reveal / .reveal-item / .reveal-heading fades
+  // in once as it scrolls into view, then stays put. No
   // IntersectionObserver = show everything at once.
-  const categoriesSectionRef = useRef<HTMLElement>(null)
+  const pageRef = useRef<HTMLElement>(null)
   useEffect(() => {
-    const section = categoriesSectionRef.current
-    if (!section) return
-    const items = Array.from(section.querySelectorAll('.reveal-item, .reveal-heading'))
+    const root = pageRef.current
+    if (!root) return
+    const items = Array.from(root.querySelectorAll('.reveal, .reveal-item, .reveal-heading'))
     if (!('IntersectionObserver' in window)) {
       items.forEach((el) => el.classList.add('is-visible'))
       return
@@ -173,7 +173,7 @@ export default function Home() {
   }
 
   return (
-    <main>
+    <main ref={pageRef}>
       <Seo
         title="Technology with Blessings"
         description="Al-Barakah Gadgets — Smart Gadgets | Better Life | With Barakah. Genuine mobiles, laptops, audio and smart devices, honestly priced and delivered across Bangladesh."
@@ -240,7 +240,7 @@ export default function Home() {
       </section>
 
       {/* ── Shop by Categories ── */}
-      <section ref={categoriesSectionRef} className="overflow-x-clip bg-white py-16 sm:py-20">
+      <section className="overflow-x-clip bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="reveal-heading">
             <SectionHeading
@@ -262,17 +262,21 @@ export default function Home() {
       {/* ── Featured Products ── */}
       <section className="pattern-geometric bg-ivory py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHeading
-            eyebrow="Featured Products"
-            title="Handpicked For You"
-            subtitle="Our most loved gadgets this season — genuine, tested and honestly priced."
-          />
+          <div className="reveal reveal-up">
+            <SectionHeading
+              eyebrow="Featured Products"
+              title="Handpicked For You"
+              subtitle="Our most loved gadgets this season — genuine, tested and honestly priced."
+            />
+          </div>
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {featured.map((p) => (
-              <ProductCard key={p.id} product={p} />
+            {featured.map((p, i) => (
+              <div key={p.id} className="reveal reveal-scale" style={{ transitionDelay: `${i * 90}ms` }}>
+                <ProductCard product={p} />
+              </div>
             ))}
           </div>
-          <div className="mt-10 text-center">
+          <div className="reveal reveal-up mt-10 text-center" style={{ transitionDelay: '350ms' }}>
             <Link to="/shop">
               <Button variant="secondary" size="lg">
                 View All Products <ArrowRight className="h-4 w-4" />
@@ -285,7 +289,7 @@ export default function Home() {
       {/* ── Promotional Banner + live countdown (managed in Admin → Banners) ── */}
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="pattern-geometric overflow-hidden rounded-3xl bg-emerald-deep shadow-lux ring-1 ring-gold/30">
+          <div className="reveal reveal-scale pattern-geometric overflow-hidden rounded-3xl bg-emerald-deep shadow-lux ring-1 ring-gold/30">
             <div className="grid items-center lg:grid-cols-2">
               <div className="p-8 sm:p-12">
                 <span className="text-xs font-bold uppercase tracking-[0.25em] text-gold-light">
@@ -334,14 +338,18 @@ export default function Home() {
       {/* ── Best Selling Products ── */}
       <section className="bg-white pb-16 sm:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHeading
-            eyebrow="Best Selling Products"
-            title="Most Loved By Our Customers"
-            subtitle="The gadgets our customers keep coming back for."
-          />
+          <div className="reveal reveal-up">
+            <SectionHeading
+              eyebrow="Best Selling Products"
+              title="Most Loved By Our Customers"
+              subtitle="The gadgets our customers keep coming back for."
+            />
+          </div>
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {bestSellers.map((p) => (
-              <ProductCard key={p.id} product={p} />
+            {bestSellers.map((p, i) => (
+              <div key={p.id} className="reveal reveal-up" style={{ transitionDelay: `${i * 90}ms` }}>
+                <ProductCard product={p} />
+              </div>
             ))}
           </div>
         </div>
@@ -350,14 +358,18 @@ export default function Home() {
       {/* ── New Arrivals ── */}
       <section className="pattern-geometric bg-ivory py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHeading
-            eyebrow="New Arrivals"
-            title="Fresh In Store"
-            subtitle="The latest gadgets, just landed — be the first to try them."
-          />
+          <div className="reveal reveal-up">
+            <SectionHeading
+              eyebrow="New Arrivals"
+              title="Fresh In Store"
+              subtitle="The latest gadgets, just landed — be the first to try them."
+            />
+          </div>
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {newArrivals.map((p) => (
-              <ProductCard key={p.id} product={p} />
+            {newArrivals.map((p, i) => (
+              <div key={p.id} className={`reveal ${i % 2 === 0 ? 'reveal-left' : 'reveal-right'}`} style={{ transitionDelay: `${i * 90}ms` }}>
+                <ProductCard product={p} />
+              </div>
             ))}
           </div>
         </div>
@@ -366,18 +378,21 @@ export default function Home() {
       {/* ── Special Offers ── */}
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHeading
-            eyebrow="Special Offers"
-            title="Biggest Discounts Right Now"
-            subtitle="20% off or more — while stocks last."
-          />
+          <div className="reveal reveal-up">
+            <SectionHeading
+              eyebrow="Special Offers"
+              title="Biggest Discounts Right Now"
+              subtitle="20% off or more — while stocks last."
+            />
+          </div>
           <div
             ref={offersWrapRef}
             onMouseEnter={() => setOffersPaused(true)}
             onMouseLeave={() => setOffersPaused(false)}
             onFocus={() => setOffersPaused(true)}
             onBlur={() => setOffersPaused(false)}
-            className="relative mt-10"
+            className="reveal reveal-up relative mt-10"
+            style={{ transitionDelay: '100ms' }}
           >
             <div
               ref={offersTrackRef}
@@ -412,7 +427,7 @@ export default function Home() {
               <ChevronRight className="h-5 w-5" />
             </button>
           </div>
-          <div className="mt-10 text-center">
+          <div className="reveal reveal-up mt-10 text-center" style={{ transitionDelay: '300ms' }}>
             <Link to="/offers">
               <Button size="lg">
                 See All Offers <ArrowRight className="h-4 w-4" />
@@ -425,19 +440,23 @@ export default function Home() {
       {/* ── Why Choose Al-Barakah ── */}
       <section className="bg-ivory py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHeading
-            eyebrow="Why Choose Al-Barakah"
-            title="Shop With Confidence"
-            subtitle="Four promises behind every order we deliver."
-          />
+          <div className="reveal reveal-up">
+            <SectionHeading
+              eyebrow="Why Choose Al-Barakah"
+              title="Shop With Confidence"
+              subtitle="Four promises behind every order we deliver."
+            />
+          </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {trustItems.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="rounded-2xl border border-gold/25 bg-white p-7 text-center shadow-card transition hover:-translate-y-1 hover:shadow-card-hover">
+            {trustItems.map(({ icon: Icon, title, text }, i) => (
+              <div key={title} className="reveal reveal-scale" style={{ transitionDelay: `${i * 100}ms` }}>
+                <div className="h-full rounded-2xl border border-gold/25 bg-white p-7 text-center shadow-card transition hover:-translate-y-1 hover:shadow-card-hover">
                 <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-forest text-gold-light ring-1 ring-gold/40">
                   <Icon className="h-7 w-7" />
                 </span>
                 <h3 className="mt-4 font-display text-xl text-emerald-deep">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink/70">{text}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -447,14 +466,17 @@ export default function Home() {
       {/* ── Customer Testimonials ── */}
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHeading
-            eyebrow="Customer Testimonials"
-            title="What Our Customers Say"
-            subtitle="Real feedback from shoppers across Bangladesh."
-          />
+          <div className="reveal reveal-up">
+            <SectionHeading
+              eyebrow="Customer Testimonials"
+              title="What Our Customers Say"
+              subtitle="Real feedback from shoppers across Bangladesh."
+            />
+          </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {testimonials.slice(0, 3).map((t) => (
-              <figure key={t.name} className="flex flex-col rounded-2xl border border-gold/25 bg-ivory p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-card-hover">
+            {testimonials.slice(0, 3).map((t, i) => (
+              <div key={t.name} className={`reveal ${i === 0 ? 'reveal-left' : i === 2 ? 'reveal-right' : 'reveal-up'}`} style={{ transitionDelay: `${i * 120}ms` }}>
+              <figure className="flex h-full flex-col rounded-2xl border border-gold/25 bg-ivory p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-card-hover">
                 <div className="flex items-center gap-1" aria-label={`Rated ${t.rating} out of 5`}>
                   {[1, 2, 3, 4, 5].map((i) => (
                     <Star key={i} className={`h-4 w-4 ${i <= t.rating ? 'fill-gold text-gold' : 'fill-ink/10 text-ink/20'}`} />
@@ -476,6 +498,7 @@ export default function Home() {
                   Bought: {t.product}
                 </p>
               </figure>
+              </div>
             ))}
           </div>
         </div>
@@ -484,7 +507,7 @@ export default function Home() {
       {/* ── Newsletter ── */}
       <section className="bg-white pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="pattern-geometric overflow-hidden rounded-3xl bg-emerald-deep px-6 py-12 text-center shadow-lux ring-1 ring-gold/30 sm:px-12">
+          <div className="reveal reveal-scale pattern-geometric overflow-hidden rounded-3xl bg-emerald-deep px-6 py-12 text-center shadow-lux ring-1 ring-gold/30 sm:px-12">
             <h2 className="font-display text-3xl text-white sm:text-4xl">Get Exclusive Offers First</h2>
             <p className="mx-auto mt-3 max-w-xl text-white/75">
               Join our newsletter for new arrivals, special discounts and
@@ -495,7 +518,7 @@ export default function Home() {
                 <Check className="h-5 w-5" /> You are subscribed — welcome to Al-Barakah!
               </p>
             ) : (
-              <form onSubmit={subscribe} className="mx-auto mt-7 flex max-w-md flex-col gap-3 sm:flex-row">
+              <form onSubmit={subscribe} className="reveal reveal-up mx-auto mt-7 flex max-w-md flex-col gap-3 sm:flex-row" style={{ transitionDelay: '200ms' }}>
                 <input
                   type="email"
                   required

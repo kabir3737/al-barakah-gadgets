@@ -37,7 +37,7 @@ export default function ProductCard({ product }: { product: Product }) {
   const Icon = resolveIcon(product.icon)
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-gold/25 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-card-hover">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gold/25 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-card-hover">
       <div className="relative h-52 overflow-hidden bg-ivory">
         <Link to={`/product/${product.id}`} aria-label={`View ${product.name}`} className="block h-full w-full">
           {product.image ? (
