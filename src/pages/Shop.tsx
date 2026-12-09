@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Seo } from '../lib/seo'
 import { SearchX, SlidersHorizontal, X } from 'lucide-react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
@@ -122,14 +122,46 @@ export default function Shop({ collection }: { collection?: Collection }) {
     ? `Shop ${categoryName} at Al-Barakah Gadgets — genuine products, honest prices, fast delivery across Bangladesh.`
     : 'Shop all gadgets at Al-Barakah Gadgets — mobiles, laptops, audio, chargers, smart devices and home appliances.'
 
+  // ── Shop scroll-reveal (2026-12-09): header fades up, the filter
+  // sidebar slides in from the left, and product cards rise in one
+  // by one (stagger capped so long lists stay snappy). Re-runs when
+  // the shown list changes (filter/sort/search/category) so cards
+  // entering the list animate too. No IntersectionObserver = show
+  // everything at once.
+  const pageRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const root = pageRef.current
+    if (!root) return
+    const items = Array.from(root.querySelectorAll('.reveal'))
+    if (!('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('is-visible'))
+      return
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            obs.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.15 },
+    )
+    items.forEach((el) => obs.observe(el))
+    return () => obs.disconnect()
+  }, [shown])
+
   return (
-    <main className="bg-white py-14">
+    <main ref={pageRef} className="bg-white py-14">
       <Seo title={seoTitle} description={seoDescription} ogImage="./assets/banner.png" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionHeading eyebrow={meta.eyebrow} title={meta.title} subtitle={meta.subtitle} />
+        <div className="reveal reveal-up">
+          <SectionHeading eyebrow={meta.eyebrow} title={meta.title} subtitle={meta.subtitle} />
+        </div>
 
         {/* Active context chips */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+        <div className="reveal reveal-up mt-6 flex flex-wrap items-center justify-center gap-2" style={{ transitionDelay: '100ms' }}>
           {categoryName ? (
             <button
               type="button"
@@ -161,7 +193,7 @@ export default function Shop({ collection }: { collection?: Collection }) {
 
         <div className="mt-10 flex items-start gap-8">
           {/* Desktop sidebar */}
-          <aside className="sticky top-40 hidden w-64 shrink-0 rounded-3xl border border-gold/20 bg-ivory/60 p-6 lg:block">
+          <aside className="reveal reveal-left sticky top-40 hidden w-64 shrink-0 rounded-3xl border border-gold/20 bg-ivory/60 p-6 lg:block">
             <FilterSidebar
               filters={filters}
               onChange={patch}
@@ -173,7 +205,7 @@ export default function Shop({ collection }: { collection?: Collection }) {
 
           <div className="min-w-0 flex-1">
             {/* Toolbar */}
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="reveal reveal-up flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between" style={{ transitionDelay: '150ms' }}>
               <p className="text-sm font-semibold text-ink/60">
                 Showing <span className="text-emerald-deep">{shown.length}</span> of {products.length} products
               </p>
@@ -211,7 +243,7 @@ export default function Shop({ collection }: { collection?: Collection }) {
             </div>
 
             {shown.length === 0 ? (
-              <div className="mt-8 flex flex-col items-center gap-4 rounded-3xl border border-gold/25 bg-ivory px-6 py-14 text-center">
+              <div className="reveal reveal-up mt-8 flex flex-col items-center gap-4 rounded-3xl border border-gold/25 bg-ivory px-6 py-14 text-center">
                 <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-gold ring-1 ring-gold/30">
                   <SearchX className="h-7 w-7" />
                 </span>
@@ -229,8 +261,10 @@ export default function Shop({ collection }: { collection?: Collection }) {
               </div>
             ) : (
               <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
-                {shown.map((p) => (
-                  <ProductCard key={p.id} product={p} />
+                {shown.map((p, i) => (
+                  <div key={p.id} className="reveal reveal-up" style={{ transitionDelay: `${Math.min(i, 11) * 60}ms` }}>
+                    <ProductCard product={p} />
+                  </div>
                 ))}
               </div>
             )}
