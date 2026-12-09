@@ -337,17 +337,17 @@ still photos, so it was remade once more as a warm champagne-gold
 shimmer that crosses the banner slowly (3s) and repeats every 8s —
 easy to see whenever you look at the hero, and confirmed visible
 in a screenshot.
-Categories scroll-reveal (8 Dec 2026): the "Everything You Need,
-In One Place" section animates as it scrolls into view. The first
-version (cards rising up, 90ms stagger, photo zoom settle) was too
-subtle, so it was strengthened the same day; the user still did
-not like it, so it was replaced the same day with a clearly
-different motion — the heading clears from a soft blur, and the
-10 cards flip up one by one like cards being dealt onto a table
-(a gentle 3D tilt, rotateX, that settles flat, 80ms stagger).
-The user did not like the flip either, so it was replaced the
-same day with the style he chose: cards slide in from
-alternating sides — odd cards from the left, even cards from
-the right, one by one (90ms stagger) — heading still clears
-from a soft blur. The section clips horizontal overflow so the
-sideways slide never causes a scrollbar. Reduced-motion safe.
+Page-wide scroll-reveal (9 Dec 2026): at the user's request every
+home section now has its own animation, each in a different
+flavour so the page never feels repetitive — headings rise softly;
+Featured cards pop in (scale); the Year-End Sale promo panel and
+the newsletter panel settle from a soft zoom; Best Sellers rise;
+New Arrivals slide in from alternating sides; the offers carousel
+rises as one (it already auto-plays); the four "Shop With
+Confidence" cards pop in; testimonials glide in from the sides.
+One IntersectionObserver adds .is-visible once; wrappers carry
+the animation so cards keep their hover lift. ProductCard gained
+h-full so wrapped cards keep uniform heights. Reduced-motion
+safe. Verified in Playwright (46 animated elements, all hidden
+at load, all visible after scrolling through, 0 overflow, 0
+errors) and live.
