@@ -363,3 +363,11 @@ the list animate again. Reduced-motion safe. Verified in Playwright
 (22 cards, all settle after a scroll-through, 0 overflow, 0
 errors; filtering to Audio & Headphones shows 3 cards and they
 settle too) and live.
+
+Contact page reveal (9 Dec 2026): at the user's request the
+Contact page animates too — the heading fades up, the three
+contact cards (Phone, Email, Visit Us) pop in one by one, the
+form rises, and the Send Message button follows a beat later.
+Reduced-motion safe. Verified in Playwright (6 animated
+elements, staggered opacities mid-animation, all settle, 0
+overflow, 0 errors) and live.
