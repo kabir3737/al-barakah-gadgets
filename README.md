@@ -351,3 +351,15 @@ h-full so wrapped cards keep uniform heights. Reduced-motion
 safe. Verified in Playwright (46 animated elements, all hidden
 at load, all visible after scrolling through, 0 overflow, 0
 errors) and live.
+
+Shop page scroll-reveal (9 Dec 2026): at the user's request the
+Shop page (and the collection pages that share it — New Arrivals,
+Best Sellers, Special Offers) got the same treatment — the page
+heading fades up, the filter sidebar slides in from the left, and
+the product cards rise in one by one (stagger capped at 660ms so
+long lists stay snappy). The reveal re-runs whenever the shown
+list changes (filter, sort, search, category), so cards entering
+the list animate again. Reduced-motion safe. Verified in Playwright
+(22 cards, all settle after a scroll-through, 0 overflow, 0
+errors; filtering to Audio & Headphones shows 3 cards and they
+settle too) and live.
