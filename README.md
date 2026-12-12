@@ -372,6 +372,21 @@ Reduced-motion safe. Verified in Playwright (6 animated
 elements, staggered opacities mid-animation, all settle, 0
 overflow, 0 errors) and live.
 
+First real product (12 Dec 2026): at the user's request the
+XG88 Pro Wireless Bluetooth Smart Sunglasses (hands-free calling,
+music playback) was added as the FIRST Featured product at ৳999
+(id p23, Smart Devices, "New" badge). Its photo
+(public/assets/product-smart-sunglasses.jpg, 1200×1200) was made
+from the user's own product photo in the site's catalogue style —
+warm ivory background, soft shadow, deep-emerald bottom band with
+a thin gold line. Specs come from the user's product image only
+(Bluetooth 5.3, hands-free calling, wireless music playback, long
+battery life); no invented numbers. Rating 5 / reviews 0 / sold 0 /
+stock 50 are placeholders until the user gives real values. The
+catalogue is now 23 products. Verified in Playwright (first
+Featured card, shop count 23, product page ৳999, 0 overflow, 0
+errors) and live.
+
 About page reveal (9 Dec 2026): prepared ahead of the user's
 next request, in the same system as Home/Shop/Contact — the
 logo settles from a soft zoom and the "Technology with
