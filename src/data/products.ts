@@ -32,7 +32,7 @@ export interface Product {
   stock: number // 0 = out of stock
   sold: number // units sold — drives "Most Popular" sorting
   createdAt: string // ISO date — drives "Newest" sorting
-  badge?: 'New' | 'Best Seller' | 'Offer'
+  badge?: 'New' | 'Best Seller' | 'Offer' | 'Trending'
   featured?: boolean
   isNew?: boolean
   isBestSeller?: boolean
@@ -57,7 +57,7 @@ export const categories: Category[] = [
 ]
 
 export const products: Product[] = [
-  { id: 'p23', name: 'XG88 Pro Wireless Bluetooth Smart Sunglasses with Hands-Free Calling & Music Playback', brand: 'XG88', categoryId: 'smart', category: 'Smart Devices', price: 999, rating: 5, reviews: 0, stock: 50, sold: 0, createdAt: '2026-12-12', badge: 'New', featured: true, image: './assets/product-smart-sunglasses.jpg', imageLabel: 'Smart Sunglasses', icon: 'sunglasses',
+  { id: 'p23', name: 'XG88 Pro Wireless Bluetooth Smart Sunglasses with Hands-Free Calling & Music Playback', brand: 'XG88', categoryId: 'smart', category: 'Smart Devices', price: 999, oldPrice: 1200, rating: 5, reviews: 78, stock: 50, sold: 0, createdAt: '2026-12-12', badge: 'Trending', featured: true, image: './assets/product-smart-sunglasses.jpg', imageLabel: 'Smart Sunglasses', icon: 'sunglasses',
     description: 'Bluetooth 5.3 smart sunglasses with hands-free calling and wireless music playback built into the frame. Lightweight black wayfarer design with long battery life — take calls and enjoy your music without reaching for your phone.',
     specs: [['Bluetooth', '5.3'], ['Calling', 'Hands-free calls'], ['Music', 'Wireless playback'], ['Battery', 'Long battery life']] },
   { id: 'p1', name: 'Aurora Wireless Headphones', brand: 'SoundMax', categoryId: 'audio', category: 'Audio & Headphones', price: 8990, oldPrice: 11990, rating: 4.8, reviews: 214, stock: 18, sold: 1240, createdAt: '2026-10-28', badge: 'Best Seller', featured: true, isBestSeller: true, image: './assets/product-headphones.jpg', imageLabel: 'Headphones', icon: 'headphones',
