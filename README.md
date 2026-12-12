@@ -371,3 +371,13 @@ form rises, and the Send Message button follows a beat later.
 Reduced-motion safe. Verified in Playwright (6 animated
 elements, staggered opacities mid-animation, all settle, 0
 overflow, 0 errors) and live.
+
+About page reveal (9 Dec 2026): prepared ahead of the user's
+next request, in the same system as Home/Shop/Contact — the
+logo settles from a soft zoom and the "Technology with
+Blessings" heading fades up a beat later (120ms). Only two
+animated elements, since the page is a short placeholder;
+no sideways motion, so no overflow risk. Reduced-motion safe.
+Verified locally in Playwright (2 animated elements, both
+settle at opacity 1, 0 overflow, 0 page errors); live deploy
+and live check still pending.

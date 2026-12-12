@@ -3,6 +3,7 @@ import {
   Camera,
   Car,
   Gamepad2,
+  Glasses,
   Headphones,
   Home,
   Keyboard,
@@ -30,6 +31,7 @@ export const iconMap: Record<string, LucideIcon> = {
   mouse: Mouse,
   camera: Camera,
   package: Package,
+  sunglasses: Glasses,
 }
 
 export function resolveIcon(key: string): LucideIcon {
