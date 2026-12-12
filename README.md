@@ -385,7 +385,10 @@ battery life); no invented numbers. Rating 5 / reviews 0 / sold 0 /
 stock 50 are placeholders until the user gives real values. The
 catalogue is now 23 products. Verified in Playwright (first
 Featured card, shop count 23, product page ৳999, 0 overflow, 0
-errors) and live.
+errors) and live. Same day the user set its presentation:
+"Trending" badge (new badge option, also in the admin product
+form), old price ৳1,200 crossed out to ৳999 (-17%, save ৳201),
+and 78 reviews.
 
 About page reveal (9 Dec 2026): prepared ahead of the user's
 next request, in the same system as Home/Shop/Contact — the
