@@ -19,7 +19,7 @@ import { Seo } from '../lib/seo'
 const SALE_END = new Date('2026-12-31T23:59:59+06:00')
 
 const trustItems = [
-  { icon: ShieldCheck, title: 'Quality Products', text: 'Every product is 100% genuine and covered by warranty — no compromises, ever.' },
+  { icon: ShieldCheck, title: 'Quality Products', text: 'Every product is 100% genuine and quality checked — no compromises, ever.' },
   { icon: Truck, title: 'Fast Delivery', text: 'Careful packaging and tracked delivery across Bangladesh, so your order arrives safe and on time.' },
   { icon: Lock, title: 'Secure Payment', text: 'Pay safely with bKash, Nagad, cards or Cash on Delivery — your money is protected.' },
   { icon: Headphones, title: 'Customer Support', text: 'Friendly, honest help before and after your purchase — on call, WhatsApp and email.' },

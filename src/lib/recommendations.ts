@@ -30,24 +30,6 @@ export function getSimilar(product: Product, count = 4): Product[] {
     .slice(0, count)
 }
 
-/** Warranty period by category — sample policy, confirm with the supplier before launch. */
-export function warrantyFor(categoryId: string): { months: number; label: string } {
-  const monthsByCategory: Record<string, number> = {
-    laptop: 12,
-    mobile: 12,
-    smart: 12,
-    photography: 12,
-    home: 12,
-    audio: 6,
-    gaming: 6,
-    car: 6,
-    chargers: 6,
-    other: 6,
-  }
-  const months = monthsByCategory[categoryId] ?? 6
-  return { months, label: `${months}-month warranty` }
-}
-
 export interface GeneratedReview {
   name: string
   location: string

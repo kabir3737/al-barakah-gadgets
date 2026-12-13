@@ -40,7 +40,7 @@ export default function Footer() {
         <div className="mx-auto grid max-w-7xl gap-4 px-4 py-6 sm:grid-cols-3 sm:px-6">
           {[
             { icon: Truck, title: 'Fast Delivery', text: 'Across the country, tracked' },
-            { icon: ShieldCheck, title: 'Genuine Products', text: '100% authentic, with warranty' },
+            { icon: ShieldCheck, title: 'Genuine Products', text: '100% authentic and quality checked' },
             { icon: Phone, title: 'Friendly Support', text: 'Here to help, every day' },
           ].map(({ icon: Icon, title, text }) => (
             <div key={title} className="flex items-center gap-3">

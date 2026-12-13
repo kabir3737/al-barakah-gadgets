@@ -30,7 +30,7 @@ import { isReviewHidden } from '../lib/admin/data'
 import { fetchReviews, isRemoteReady, submitReviewRow } from '../lib/supabaseDb'
 import { resolveIcon } from '../lib/icons'
 import { addRecentlyViewed, getRecentlyViewedIds } from '../lib/recentlyViewed'
-import { getRelated, getSimilar, ratingDistribution, reviewsFor, warrantyFor } from '../lib/recommendations'
+import { getRelated, getSimilar, ratingDistribution, reviewsFor } from '../lib/recommendations'
 import { useStore } from '../store/StoreContext'
 
 function Stars({ rating, size = 'h-4 w-4' }: { rating: number; size?: string }) {
@@ -61,13 +61,12 @@ function buildSlides(p: Product): Slide[] {
   ]
 }
 
-type TabId = 'description' | 'specs' | 'reviews' | 'warranty'
+type TabId = 'description' | 'specs' | 'reviews'
 
 const tabs: Array<{ id: TabId; label: string }> = [
   { id: 'description', label: 'Product Description' },
   { id: 'specs', label: 'Specifications' },
   { id: 'reviews', label: 'Customer Reviews' },
-  { id: 'warranty', label: 'Warranty' },
 ]
 
 /** Premium product details page — /product/:productId (Step 4). */
@@ -183,7 +182,6 @@ export default function ProductDetail() {
       setReviewBusy(false)
     }
   }
-  const warranty = warrantyFor(product.categoryId)
 
   const handleAdd = () => addToCart(product, qty)
   const handleBuyNow = () => {
@@ -237,7 +235,7 @@ export default function ProductDetail() {
     <main className="bg-white py-10">
       <Seo
         title={product.name}
-        description={`${product.name} by ${product.brand} — ${formatPrice(product.price)} at Al-Barakah Gadgets. Genuine product with warranty, delivered across Bangladesh.`}
+        description={`${product.name} by ${product.brand} — ${formatPrice(product.price)} at Al-Barakah Gadgets. Genuine product, delivered across Bangladesh.`}
         ogType="product"
         ogImage={product.image}
         jsonLd={{
@@ -602,34 +600,6 @@ export default function ProductDetail() {
                 ) : (
                   <p className="mt-4 text-xs text-ink/45">Sample reviews for demonstration — replace with real customer reviews before launch.</p>
                 )}
-              </div>
-            ) : null}
-
-            {tab === 'warranty' ? (
-              <div className="max-w-3xl">
-                <div className="flex items-center gap-4 rounded-2xl border border-gold/25 bg-ivory p-6">
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-emerald-forest text-gold-light">
-                    <ShieldCheck className="h-7 w-7" />
-                  </span>
-                  <div>
-                    <p className="font-display text-2xl text-emerald-deep">{warranty.label}</p>
-                    <p className="text-sm text-ink/60">Official warranty on the {product.name}, from the date of delivery.</p>
-                  </div>
-                </div>
-                <h3 className="mt-6 font-display text-xl text-emerald-deep">What the warranty covers</h3>
-                <ul className="mt-3 space-y-2.5">
-                  {['Manufacturing defects and hardware faults', 'Battery and charging issues (where applicable)', 'Free repair or replacement for covered faults'].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-ink/75">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{item}
-                    </li>
-                  ))}
-                </ul>
-                <h3 className="mt-6 font-display text-xl text-emerald-deep">How to claim</h3>
-                <p className="mt-2 leading-relaxed text-sm text-ink/75">
-                  Message us on WhatsApp or call customer support with your order number and a photo of the issue.
-                  We will arrange pickup and a repair or replacement.
-                </p>
-                <p className="mt-4 text-xs text-ink/45">Warranty terms are a sample — confirm the official terms with your supplier before launch.</p>
               </div>
             ) : null}
           </div>
