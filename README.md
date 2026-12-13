@@ -390,6 +390,21 @@ errors) and live. Same day the user set its presentation:
 form), old price ৳1,200 crossed out to ৳999 (-17%, save ৳201),
 and 78 reviews.
 
+Second real product (13 Dec 2026): at the user's request the
+K8 Wireless Earbuds was added as the new FIRST Featured product
+at ৳499 (id p24, Audio & Headphones, "New" badge; XG88 Pro moved
+to second; catalogue now 24 products). Its photo
+(public/assets/product-k8-earbuds.jpg, 1200×1200) was made from
+the user's product image in the same catalogue style — warm
+ivory, soft shadow, deep-emerald bottom band with a thin gold
+line. Features/specs from the user's own list (high-fidelity
+stereo bass, ultra-long battery life, digital power display
+case, HD microphone, smart touch controls, ergonomic sport
+design, TWS); no invented numbers. Rating 5 / reviews 0 / sold 0 /
+stock 50 are placeholders until he gives real values. Verified
+in Playwright (Featured order K8 then XG88, shop count 24,
+product page ৳499, 0 overflow, 0 errors) and live.
+
 About page reveal (9 Dec 2026): prepared ahead of the user's
 next request, in the same system as Home/Shop/Contact — the
 logo settles from a soft zoom and the "Technology with
