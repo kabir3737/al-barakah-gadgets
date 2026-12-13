@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Seo } from '../lib/seo'
 import {
+  Banknote,
   Bell,
   Check,
   ChevronLeft,
@@ -9,7 +10,6 @@ import {
   Lock,
   Minus,
   Plus,
-  RotateCcw,
   ShieldCheck,
   ShoppingCart,
   Star,
@@ -67,7 +67,7 @@ const tabs: Array<{ id: TabId; label: string }> = [
   { id: 'description', label: 'Product Description' },
   { id: 'specs', label: 'Specifications' },
   { id: 'reviews', label: 'Customer Reviews' },
-  { id: 'warranty', label: 'Warranty & Return Policy' },
+  { id: 'warranty', label: 'Warranty' },
 ]
 
 /** Premium product details page — /product/:productId (Step 4). */
@@ -327,7 +327,7 @@ export default function ProductDetail() {
               {[
                 { icon: ShieldCheck, label: '100% Genuine' },
                 { icon: Truck, label: 'Fast Delivery' },
-                { icon: RotateCcw, label: '7-Day Easy Return' },
+                { icon: Banknote, label: 'Cash on Delivery' },
               ].map(({ icon: I, label }) => (
                 <div key={label} className="flex flex-col items-center gap-1.5 rounded-2xl border border-gold/20 bg-ivory px-2 py-3">
                   <I className="h-5 w-5 text-gold" />
@@ -425,10 +425,6 @@ export default function ProductDetail() {
                   ) : (
                     <span>Delivery ৳60 — <strong className="text-emerald-deep">free over ৳3,000</strong>. 2–3 days inside Dhaka, 3–5 days outside.</span>
                   )}
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                  7-day easy return on damaged or wrong items.
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Lock className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
@@ -628,12 +624,6 @@ export default function ProductDetail() {
                     </li>
                   ))}
                 </ul>
-                <h3 className="mt-6 font-display text-xl text-emerald-deep">7-Day Easy Return</h3>
-                <p className="mt-2 leading-relaxed text-sm text-ink/75">
-                  Return the product within 7 days of delivery if it arrives damaged, defective or different from what
-                  you ordered. The item must be unused and in its original packaging. Refunds go back to your original
-                  payment method, or as store credit if you prefer.
-                </p>
                 <h3 className="mt-6 font-display text-xl text-emerald-deep">How to claim</h3>
                 <p className="mt-2 leading-relaxed text-sm text-ink/75">
                   Message us on WhatsApp or call customer support with your order number and a photo of the issue.

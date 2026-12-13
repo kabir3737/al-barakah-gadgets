@@ -485,7 +485,7 @@ export default function Checkout() {
               </Button>
               <p className="text-center text-xs leading-relaxed text-ink/50">
                 Paying with {paymentLabels[form.paymentMethod]}. By placing this order you agree to our delivery
-                and 7-day return policy.
+                policy.
               </p>
             </OrderSummary>
           </div>

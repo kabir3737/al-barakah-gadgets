@@ -93,7 +93,7 @@ export default function Register() {
             {busy ? (<><Loader2 className="h-4 w-4 animate-spin" /> Creating Account…</>) : 'Create Account'}
           </Button>
           <p className="text-center text-xs leading-relaxed text-ink/50">
-            By creating an account you agree to our delivery and return policy. Your details stay private to your account.
+            By creating an account you agree to our delivery policy. Your details stay private to your account.
           </p>
         </form>
       )}
