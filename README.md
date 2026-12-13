@@ -420,6 +420,17 @@ never shown to customers. Verified in Playwright: no "return"
 or "refund" text on home, product (incl. Warranty tab),
 checkout or register pages, 0 errors.
 
+No warranty shown either (13 Dec 2026, user request, right
+after the return removal): the product page "Warranty" tab was
+deleted entirely (tabs are now Product Description /
+Specifications / Customer Reviews), the footer trust line and
+the home "Quality Products" card no longer mention warranty
+(both now say quality checked), the product SEO description
+dropped "with warranty", and the unused warrantyFor() helper
+was removed. Zero "warranty" mentions remain in src. Verified
+in Playwright: no warranty/return text on home, shop, about,
+contact or product pages, exactly 3 product tabs, 0 errors.
+
 About page reveal (9 Dec 2026): prepared ahead of the user's
 next request, in the same system as Home/Shop/Contact — the
 logo settles from a soft zoom and the "Technology with
