@@ -403,7 +403,10 @@ case, HD microphone, smart touch controls, ergonomic sport
 design, TWS); no invented numbers. Rating 5 / reviews 0 / sold 0 /
 stock 50 are placeholders until he gives real values. Verified
 in Playwright (Featured order K8 then XG88, shop count 24,
-product page ৳499, 0 overflow, 0 errors) and live.
+product page ৳499, 0 overflow, 0 errors) and live. Same day the
+user set its presentation: closed-case photo (lid shut, display
+and earbuds still shown), "Trending" badge, old price ৳560
+crossed out to ৳499 (-11%, save ৳61), and 45 reviews.
 
 About page reveal (9 Dec 2026): prepared ahead of the user's
 next request, in the same system as Home/Shop/Contact — the
