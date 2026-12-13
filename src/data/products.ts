@@ -150,7 +150,7 @@ export const testimonials: Testimonial[] = [
 export const paymentMethods = ['bKash', 'Nagad', 'Rocket', 'Visa', 'Mastercard', 'Cash on Delivery']
 
 export const FREE_DELIVERY_OVER = 3000
-export const DELIVERY_FEE = 60
+export const DELIVERY_FEE = 70
 
 export const formatPrice = (n: number) => `৳${n.toLocaleString('en-US')}`
 

@@ -31,6 +31,7 @@ import { fetchReviews, isRemoteReady, submitReviewRow } from '../lib/supabaseDb'
 import { resolveIcon } from '../lib/icons'
 import { addRecentlyViewed, getRecentlyViewedIds } from '../lib/recentlyViewed'
 import { getRelated, getSimilar, reviewsFor } from '../lib/recommendations'
+import { getSettings } from '../lib/settings'
 import { useStore } from '../store/StoreContext'
 
 function Stars({ rating, size = 'h-4 w-4' }: { rating: number; size?: string }) {
@@ -414,10 +415,10 @@ export default function ProductDetail() {
               <ul className="space-y-2.5 text-sm text-ink/75">
                 <li className="flex items-start gap-2.5">
                   <Truck className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                  {product.price >= 3000 ? (
-                    <span><strong className="text-emerald-deep">Free delivery</strong> on this order (over ৳3,000) — 2–3 days inside Dhaka, 3–5 days outside.</span>
+                  {product.price >= getSettings().freeDeliveryOver ? (
+                    <span><strong className="text-emerald-deep">Free delivery</strong> on this order (over {formatPrice(getSettings().freeDeliveryOver)}) — 2–3 days inside Dhaka, 3–5 days outside Dhaka.</span>
                   ) : (
-                    <span>Delivery ৳60 — <strong className="text-emerald-deep">free over ৳3,000</strong>. 2–3 days inside Dhaka, 3–5 days outside.</span>
+                    <span>Delivery {formatPrice(getSettings().insideDhakaFee)} inside Dhaka, {formatPrice(getSettings().outsideDhakaFee)} outside Dhaka — <strong className="text-emerald-deep">free over {formatPrice(getSettings().freeDeliveryOver)}</strong>. 2–3 days inside Dhaka, 3–5 days outside Dhaka.</span>
                   )}
                 </li>
                 <li className="flex items-start gap-2.5">

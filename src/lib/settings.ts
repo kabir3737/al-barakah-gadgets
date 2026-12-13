@@ -44,9 +44,9 @@ export const defaultSettings: SiteSettings = {
   youtube: '#',
   whatsapp: '#',
   freeDeliveryOver: 3000,
-  deliveryFee: 60,
-  insideDhakaFee: 60,
-  outsideDhakaFee: 120,
+  deliveryFee: 70,
+  insideDhakaFee: 70,
+  outsideDhakaFee: 130,
   featuredIds: [],
   homeCategoryIds: [],
 }

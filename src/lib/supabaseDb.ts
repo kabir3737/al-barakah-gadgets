@@ -275,8 +275,8 @@ export function rowToSettings(row: Row): SiteSettings {
     whatsapp: asString(row.whatsapp, '#'),
     freeDeliveryOver: asNumber(row.free_delivery_over, 3000),
     deliveryFee: asNumber(row.delivery_fee, 60),
-    insideDhakaFee: asNumber(row.inside_dhaka_fee, asNumber(row.delivery_fee, 60)),
-    outsideDhakaFee: asNumber(row.outside_dhaka_fee, 120),
+    insideDhakaFee: asNumber(row.inside_dhaka_fee, asNumber(row.delivery_fee, 70)),
+    outsideDhakaFee: asNumber(row.outside_dhaka_fee, 130),
     featuredIds: Array.isArray(row.featured_ids) ? (row.featured_ids as string[]) : [],
     homeCategoryIds: Array.isArray(row.home_category_ids) ? (row.home_category_ids as string[]) : [],
   }
