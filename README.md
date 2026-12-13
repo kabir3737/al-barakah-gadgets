@@ -408,6 +408,18 @@ user set its presentation: closed-case photo (lid shut, display
 and earbuds still shown), "Trending" badge, old price ৳560
 crossed out to ৳499 (-11%, save ৳61), and 45 reviews.
 
+No return policy shown (13 Dec 2026, user request): every
+customer-facing return/refund mention was removed — the product
+page trust row ("7-Day Easy Return" → "Cash on Delivery"), the
+delivery-box return line, the "Warranty & Return Policy" tab
+(now just "Warranty", return section deleted), and the checkout
+and register policy lines (now delivery policy only). Warranty
+coverage and claim instructions remain. The admin-only
+"Refunded" payment status for cancelled orders is unchanged and
+never shown to customers. Verified in Playwright: no "return"
+or "refund" text on home, product (incl. Warranty tab),
+checkout or register pages, 0 errors.
+
 About page reveal (9 Dec 2026): prepared ahead of the user's
 next request, in the same system as Home/Shop/Contact — the
 logo settles from a soft zoom and the "Technology with
