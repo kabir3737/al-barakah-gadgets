@@ -57,6 +57,9 @@ export const categories: Category[] = [
 ]
 
 export const products: Product[] = [
+  { id: 'p24', name: 'K8 Wireless Earbuds', brand: 'K8', categoryId: 'audio', category: 'Audio & Headphones', price: 499, rating: 5, reviews: 0, stock: 50, sold: 0, createdAt: '2026-12-13', badge: 'New', featured: true, image: './assets/product-k8-earbuds.jpg', imageLabel: 'K8 Earbuds', icon: 'headphones',
+    description: 'True wireless (TWS) earbuds with high-fidelity stereo bass, smart touch controls and an HD microphone for clear calls. The digital display case shows the remaining charge at a glance, and the ergonomic sport design stays comfortable through long listening sessions.',
+    specs: [['Sound', 'High-fidelity stereo bass'], ['Battery', 'Ultra-long battery life'], ['Case', 'Digital power display'], ['Controls', 'Smart touch controls']] },
   { id: 'p23', name: 'XG88 Pro Wireless Bluetooth Smart Sunglasses with Hands-Free Calling & Music Playback', brand: 'XG88', categoryId: 'smart', category: 'Smart Devices', price: 999, oldPrice: 1200, rating: 5, reviews: 78, stock: 50, sold: 0, createdAt: '2026-12-12', badge: 'Trending', featured: true, image: './assets/product-smart-sunglasses.jpg', imageLabel: 'Smart Sunglasses', icon: 'sunglasses',
     description: 'Bluetooth 5.3 smart sunglasses with hands-free calling and wireless music playback built into the frame. Lightweight black wayfarer design with long battery life — take calls and enjoy your music without reaching for your phone.',
     specs: [['Bluetooth', '5.3'], ['Calling', 'Hands-free calls'], ['Music', 'Wireless playback'], ['Battery', 'Long battery life']] },
