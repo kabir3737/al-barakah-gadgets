@@ -80,19 +80,3 @@ export function reviewsFor(product: Product): GeneratedReview[] {
     }
   })
 }
-
-/** Plausible 5→1 star share (percent, sums to 100) derived from the average rating. */
-export function ratingDistribution(rating: number): Array<{ stars: number; percent: number }> {
-  const five = Math.min(85, Math.max(35, Math.round(50 + (rating - 4.5) * 55)))
-  const four = Math.round((100 - five) * 0.6)
-  const three = Math.round((100 - five - four) * 0.6)
-  const two = Math.round((100 - five - four - three) * 0.6)
-  const one = 100 - five - four - three - two
-  return [
-    { stars: 5, percent: five },
-    { stars: 4, percent: four },
-    { stars: 3, percent: three },
-    { stars: 2, percent: two },
-    { stars: 1, percent: one },
-  ]
-}

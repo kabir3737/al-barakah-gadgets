@@ -30,7 +30,7 @@ import { isReviewHidden } from '../lib/admin/data'
 import { fetchReviews, isRemoteReady, submitReviewRow } from '../lib/supabaseDb'
 import { resolveIcon } from '../lib/icons'
 import { addRecentlyViewed, getRecentlyViewedIds } from '../lib/recentlyViewed'
-import { getRelated, getSimilar, ratingDistribution, reviewsFor } from '../lib/recommendations'
+import { getRelated, getSimilar, reviewsFor } from '../lib/recommendations'
 import { useStore } from '../store/StoreContext'
 
 function Stars({ rating, size = 'h-4 w-4' }: { rating: number; size?: string }) {
@@ -157,11 +157,7 @@ export default function ProductDetail() {
   const reviews = remoteReviews ?? reviewsFor(product)
     .map((r, i) => ({ ...r, id: `${product.id}-${i}` }))
     .filter((r) => !isReviewHidden(r.id))
-  const displayRating = remoteReviews && remoteReviews.length > 0
-    ? Math.round((remoteReviews.reduce((s, r) => s + r.rating, 0) / remoteReviews.length) * 10) / 10
-    : product.rating
   const displayReviewCount = remoteReviews ? remoteReviews.length : product.reviews
-  const distribution = ratingDistribution(displayRating)
 
   const submitReview = async () => {
     if (!product) return
@@ -506,23 +502,7 @@ export default function ProductDetail() {
 
             {tab === 'reviews' ? (
               <div>
-                <div className="flex flex-col gap-6 rounded-2xl border border-gold/25 bg-ivory p-6 sm:flex-row sm:items-center">
-                  <div className="text-center sm:text-left">
-                    <span className="font-display text-5xl text-emerald-deep">{displayRating}</span>
-                    <div className="mt-1 flex justify-center sm:justify-start"><Stars rating={displayRating} size="h-5 w-5" /></div>
-                    <p className="mt-1 text-sm text-ink/60">Based on {displayReviewCount} reviews</p>
-                  </div>
-                  <div className="flex-1 space-y-1.5">
-                    {distribution.map(({ stars, percent }) => (
-                      <div key={stars} className="flex items-center gap-3 text-sm">
-                        <span className="w-8 shrink-0 font-bold text-emerald-deep">{stars} ★</span>
-                        <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-white ring-1 ring-gold/20">
-                          <div className="h-full rounded-full bg-gold" style={{ width: `${percent}%` }} />
-                        </div>
-                        <span className="w-10 shrink-0 text-right font-semibold text-ink/60">{percent}%</span>
-                      </div>
-                    ))}
-                  </div>
+                <div className="flex justify-end">
                   {remoteReviews ? (
                     <Button variant="secondary" size="sm" onClick={() => setReviewOpen((v) => !v)}>
                       {reviewOpen ? 'Close Form' : 'Write a Review'}
