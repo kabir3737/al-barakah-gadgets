@@ -431,6 +431,17 @@ was removed. Zero "warranty" mentions remain in src. Verified
 in Playwright: no warranty/return text on home, shop, about,
 contact or product pages, exactly 3 product tabs, 0 errors.
 
+Rating summary panel removed (13 Dec 2026, user screenshot
+request): the Customer Reviews tab no longer shows the big
+average rating, "Based on N reviews" line or the 5→1 star
+percentage bars. The individual review cards remain, and the
+"Write a Review" button was kept as a small standalone button
+so review writing still works once the backend is connected
+(flagged to the user; remove it too if he asks). The unused
+ratingDistribution() helper was deleted. Verified in
+Playwright: no "Based on" text or percentage bars, 3 review
+cards, button present, 0 errors.
+
 About page reveal (9 Dec 2026): prepared ahead of the user's
 next request, in the same system as Home/Shop/Contact — the
 logo settles from a soft zoom and the "Technology with
