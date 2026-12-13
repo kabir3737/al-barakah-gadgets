@@ -394,7 +394,7 @@ Second real product (13 Dec 2026): at the user's request the
 K8 Wireless Earbuds was added as the new FIRST Featured product
 at ৳499 (id p24, Audio & Headphones, "New" badge; XG88 Pro moved
 to second; catalogue now 24 products). Its photo
-(public/assets/product-k8-earbuds.jpg, 1200×1200) was made from
+(public/assets/product-k8-earbuds-closed.jpg, 1200×1200) was made from
 the user's product image in the same catalogue style — warm
 ivory, soft shadow, deep-emerald bottom band with a thin gold
 line. Features/specs from the user's own list (high-fidelity
