@@ -32,7 +32,7 @@ export interface Product {
   stock: number // 0 = out of stock
   sold: number // units sold — drives "Most Popular" sorting
   createdAt: string // ISO date — drives "Newest" sorting
-  badge?: 'New' | 'Best Seller' | 'Offer' | 'Trending'
+  badge?: 'New' | 'Best Seller' | 'Offer' | 'Trending' | 'Favourite'
   featured?: boolean
   isNew?: boolean
   isBestSeller?: boolean
@@ -57,6 +57,9 @@ export const categories: Category[] = [
 ]
 
 export const products: Product[] = [
+  { id: 'p25', name: 'Plextone RX3 PLUS Wired Gaming Earphone', brand: 'Plextone', categoryId: 'gaming', category: 'Gaming Accessories', price: 1199, oldPrice: 1300, rating: 5, reviews: 113, stock: 50, sold: 0, createdAt: '2026-12-15', badge: 'Favourite', featured: true, image: './assets/product-rx3-plus.jpg', imageLabel: 'RX3 Plus Earphone', icon: 'headphones',
+    description: 'The Plextone RX3 PLUS is a versatile in-ear gaming headset designed for cross-platform compatibility and high-fidelity communication. It features a unique dual-microphone system and a durable, reinforced wire, making it a reliable choice for mobile and console gaming.',
+    specs: [['Lighting', 'RGB lighting for gamers'], ['Microphone', 'Dual-microphone system'], ['Cable', 'Durable reinforced wire'], ['Compatibility', 'Mobile Phone / PC / PS5 / iPad Pro']] },
   { id: 'p24', name: 'K8 Wireless Earbuds', brand: 'K8', categoryId: 'audio', category: 'Audio & Headphones', price: 499, oldPrice: 560, rating: 5, reviews: 45, stock: 50, sold: 0, createdAt: '2026-12-13', badge: 'Trending', featured: true, image: './assets/product-k8-earbuds-closed.jpg', imageLabel: 'K8 Earbuds', icon: 'headphones',
     description: 'True wireless (TWS) earbuds with high-fidelity stereo bass, smart touch controls and an HD microphone for clear calls. The digital display case shows the remaining charge at a glance, and the ergonomic sport design stays comfortable through long listening sessions.',
     specs: [['Sound', 'High-fidelity stereo bass'], ['Battery', 'Ultra-long battery life'], ['Case', 'Digital power display'], ['Controls', 'Smart touch controls']] },

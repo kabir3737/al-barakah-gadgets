@@ -35,7 +35,7 @@ export default function AdminProductForm() {
   const [featured, setFeatured] = useState(existing?.featured ?? false)
   const [isNewFlag, setIsNewFlag] = useState(existing?.isNew ?? false)
   const [isBestSeller, setIsBestSeller] = useState(existing?.isBestSeller ?? false)
-  const [badge, setBadge] = useState<'New' | 'Best Seller' | 'Offer' | 'Trending' | ''>(existing?.badge ?? '')
+  const [badge, setBadge] = useState<'New' | 'Best Seller' | 'Offer' | 'Trending' | 'Favourite' | ''>(existing?.badge ?? '')
   const [error, setError] = useState<string | null>(null)
   const [uploading, setUploading] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -175,12 +175,13 @@ export default function AdminProductForm() {
           </div>
           <div>
             <label htmlFor="pf-badge" className="mb-1.5 block text-sm font-bold text-emerald-deep">Badge</label>
-            <select id="pf-badge" value={badge} onChange={(e) => setBadge(e.target.value as 'New' | 'Best Seller' | 'Offer' | 'Trending' | '')} className={inputCls}>
+            <select id="pf-badge" value={badge} onChange={(e) => setBadge(e.target.value as 'New' | 'Best Seller' | 'Offer' | 'Trending' | 'Favourite' | '')} className={inputCls}>
               <option value="">None</option>
               <option value="New">New</option>
               <option value="Best Seller">Best Seller</option>
               <option value="Offer">Offer</option>
               <option value="Trending">Trending</option>
+              <option value="Favourite">Favourite</option>
             </select>
           </div>
           <div className="md:col-span-2">
