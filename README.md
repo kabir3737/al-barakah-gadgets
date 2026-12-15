@@ -457,6 +457,25 @@ Admin → Settings if the database is ever switched on.
 Verified in Playwright: product line exact, cart drawer
 delivery ৳70, 0 errors.
 
+Third real product (15 Dec 2026): Plextone RX3 PLUS Wired
+Gaming Earphone added as the new FIRST Featured product at
+৳1,199 (id p25, Gaming Accessories; K8 moved to second, XG88
+Pro third; catalogue now 25 products). Photo made from the
+user's box image in the catalogue style (green cable, clear
+RGB earbuds, boom mic, inline remote, Type-C plug; no box or
+anime character; public/assets/product-rx3-plus.jpg
+1200×1200). Presentation set by the user in the same request:
+"Favourite" badge (new badge option, also in admin form), old
+price ৳1,300 crossed out to ৳1,199 (-8%, save ৳101), 113
+reviews, and his exact English description (dual-microphone
+system, reinforced wire, cross-platform). Specs from his
+text/box only (RGB lighting, dual microphone, reinforced
+cable, Mobile Phone / PC / PS5 / iPad Pro compatibility);
+rating 5 / sold 0 / stock 50 placeholders until he gives real
+values. Verified in Playwright (Featured order RX3, K8, XG88;
+shop count 25; product page title/price/description; 0
+overflow, 0 errors).
+
 About page reveal (9 Dec 2026): prepared ahead of the user's
 next request, in the same system as Home/Shop/Contact — the
 logo settles from a soft zoom and the "Technology with
